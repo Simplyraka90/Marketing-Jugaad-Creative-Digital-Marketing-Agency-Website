@@ -274,18 +274,45 @@ export default function Contact() {
       </form>
 
       <style jsx>{`
-        .contact {
+        /* ==============================
+           MAIN CONTACT SECTION
+        ============================== */
+
+        .contact.split {
           display: grid;
           grid-template-columns:
-            minmax(0, 1fr) minmax(0, 1fr);
+            minmax(0, 1fr)
+            minmax(0, 1fr);
           align-items: start;
-          padding-top: 45px;
-          padding-bottom: 45px;
-          gap: 40px;
+          gap: clamp(24px, 4vw, 60px);
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          padding-top: clamp(30px, 4vw, 45px);
+          padding-bottom: clamp(30px, 4vw, 45px);
+          box-sizing: border-box;
         }
 
+        .contact * {
+          box-sizing: border-box;
+        }
+
+        /* ==============================
+           LEFT SECTION
+        ============================== */
+
         .contact-content {
+          width: 100%;
+          max-width: 100%;
           min-width: 0;
+        }
+
+        .contact-content h2 {
+          font-size: clamp(28px, 3.5vw, 52px);
+          line-height: 1.2;
+          max-width: 100%;
+          overflow-wrap: break-word;
+          margin: 12px 0 0;
         }
 
         .contact-description {
@@ -294,7 +321,12 @@ export default function Contact() {
           opacity: 0.75;
           margin: 18px 0;
           max-width: 420px;
+          overflow-wrap: anywhere;
         }
+
+        /* ==============================
+           CONTACT LINKS
+        ============================== */
 
         .contact-links {
           display: flex;
@@ -303,18 +335,24 @@ export default function Contact() {
           gap: 10px;
           margin: 20px 0;
           font-size: 14px;
+          width: 100%;
+          min-width: 0;
           overflow-wrap: anywhere;
         }
 
         .contact-links a {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
+          display: inline-block;
+          max-width: 100%;
+          min-width: 0;
           color: inherit;
+          line-height: 1.7;
+          overflow-wrap: anywhere;
           transition: opacity 0.3s ease;
         }
 
         .contact-links a span {
+          display: inline-block;
+          margin-left: 6px;
           transition: transform 0.3s ease;
         }
 
@@ -326,12 +364,19 @@ export default function Contact() {
           transform: translate(2px, -2px);
         }
 
+        /* ==============================
+           AVAILABILITY
+        ============================== */
+
         .availability {
           display: flex;
           align-items: center;
           gap: 9px;
           font-size: 12px;
+          line-height: 1.6;
           opacity: 0.85;
+          min-width: 0;
+          max-width: 100%;
         }
 
         .available-dot {
@@ -343,14 +388,26 @@ export default function Contact() {
           animation: pulse 2s infinite;
         }
 
+        /* ==============================
+           CONTACT FORM
+        ============================== */
+
         #inquiry {
           display: grid;
           grid-template-columns:
             repeat(2, minmax(0, 1fr));
           gap: 12px;
           align-content: start;
+          align-items: stretch;
           min-width: 0;
           width: 100%;
+          max-width: 100%;
+          margin: 0;
+        }
+
+        #inquiry > * {
+          min-width: 0;
+          max-width: 100%;
         }
 
         #inquiry input,
@@ -358,15 +415,25 @@ export default function Contact() {
         #inquiry textarea {
           display: block;
           width: 100%;
+          max-width: 100%;
           min-width: 0;
+          min-height: 48px;
           box-sizing: border-box;
           padding: 13px 15px;
           font-family: inherit;
           font-size: 14px;
+          line-height: 1.5;
+          margin: 0;
           transition:
             border-color 0.3s ease,
             box-shadow 0.3s ease,
             opacity 0.3s ease;
+        }
+
+        #inquiry select {
+          cursor: pointer;
+          padding-right: 28px;
+          text-overflow: ellipsis;
         }
 
         #inquiry input:focus,
@@ -387,18 +454,33 @@ export default function Contact() {
           grid-column: 1 / -1;
         }
 
-        textarea {
+        #inquiry textarea {
           resize: vertical;
-          min-height: 100px;
+          min-height: 110px;
+          max-width: 100%;
+          overflow-wrap: anywhere;
         }
+
+        /* ==============================
+           SUBMIT BUTTON
+        ============================== */
 
         .submit-btn {
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 12px;
+          flex-wrap: wrap;
+          gap: 10px;
           width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          min-height: 48px;
           padding: 15px 20px;
+          font-size: 14px;
+          line-height: 1.5;
+          text-align: center;
+          white-space: normal;
+          overflow-wrap: anywhere;
           cursor: pointer;
           transition:
             transform 0.3s ease,
@@ -418,14 +500,24 @@ export default function Contact() {
           cursor: not-allowed;
         }
 
+        .submit-btn:focus-visible {
+          outline: 2px solid #b5a17c;
+          outline-offset: 3px;
+        }
+
         .submit-arrow {
           display: inline-block;
+          flex-shrink: 0;
           transition: transform 0.3s ease;
         }
 
         .submit-btn:hover .submit-arrow {
           transform: translate(3px, -3px);
         }
+
+        /* ==============================
+           LOADING SPINNER
+        ============================== */
 
         .spinner {
           width: 16px;
@@ -437,10 +529,17 @@ export default function Contact() {
           animation: spin 0.7s linear infinite;
         }
 
+        /* ==============================
+           FORM RESPONSE MESSAGE
+        ============================== */
+
         .form-status {
           display: flex;
           align-items: flex-start;
           gap: 10px;
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
           margin: 0;
           padding: 12px 15px;
           font-size: 13px;
@@ -448,6 +547,12 @@ export default function Contact() {
           border-radius: 6px;
           overflow-wrap: anywhere;
           animation: fadeUp 0.3s ease;
+        }
+
+        .form-status > span:last-child {
+          flex: 1;
+          min-width: 0;
+          overflow-wrap: anywhere;
         }
 
         .status-icon {
@@ -477,11 +582,17 @@ export default function Contact() {
 
         .privacy-note {
           margin: 0;
+          width: 100%;
           text-align: center;
           font-size: 11px;
           line-height: 1.6;
           opacity: 0.65;
+          overflow-wrap: anywhere;
         }
+
+        /* ==============================
+           ANIMATIONS
+        ============================== */
 
         @keyframes spin {
           to {
@@ -511,60 +622,250 @@ export default function Contact() {
           }
         }
 
+        /* ==============================
+           ULTRA-WIDE DESKTOP
+           1600px and above
+        ============================== */
+
         @media (min-width: 1600px) {
-          .contact {
+          .contact.split {
             gap: 60px;
           }
-        }
 
-        @media (max-width: 1024px) {
-          .contact {
-            gap: 30px;
+          #inquiry {
+            gap: 15px;
+          }
+
+          #inquiry input,
+          #inquiry select,
+          #inquiry textarea {
+            padding: 15px 17px;
           }
         }
 
-        @media (max-width: 768px) {
-          .contact {
+        /* ==============================
+           LAPTOP / SMALL DESKTOP
+           1024px and below
+        ============================== */
+
+        @media (max-width: 1024px) {
+          .contact.split {
+            gap: 30px;
+          }
+
+          .contact-content h2 {
+            font-size: clamp(28px, 4vw, 40px);
+          }
+
+          #inquiry {
+            gap: 10px;
+          }
+
+          #inquiry input,
+          #inquiry select,
+          #inquiry textarea {
+            padding: 12px;
+          }
+
+          #inquiry select {
+            padding-right: 26px;
+          }
+        }
+
+        /* ==============================
+           TABLET / IPAD
+           900px and below
+        ============================== */
+
+        @media (max-width: 900px) {
+          .contact.split {
             grid-template-columns: minmax(0, 1fr);
-            padding-top: 30px;
-            padding-bottom: 30px;
-            gap: 25px;
+            padding-top: 35px;
+            padding-bottom: 35px;
+            gap: 28px;
+          }
+
+          .contact-content h2 {
+            font-size: clamp(30px, 5vw, 44px);
           }
 
           .contact-description {
-            max-width: 100%;
+            max-width: 600px;
+          }
+
+          #inquiry {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+            gap: 12px;
           }
 
           #inquiry input,
           #inquiry select,
           #inquiry textarea {
             font-size: 16px;
+            min-height: 48px;
+            padding: 13px 15px;
+          }
+
+          #inquiry select {
+            padding-right: 28px;
           }
         }
 
-        @media (max-width: 480px) {
-          #inquiry {
+        /* ==============================
+           MOBILE DEVICES
+           600px and below
+        ============================== */
+
+        @media (max-width: 600px) {
+          .contact.split {
             grid-template-columns: minmax(0, 1fr);
-            gap: 10px;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            gap: 24px;
           }
 
-          .contact-description,
+          .contact-content h2 {
+            font-size: clamp(27px, 7vw, 36px);
+            line-height: 1.25;
+            margin-top: 10px;
+          }
+
+          .contact-description {
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 14px 0;
+            max-width: 100%;
+          }
+
           .contact-links {
             font-size: 13px;
+            margin: 16px 0;
+            gap: 8px;
+          }
+
+          .availability {
+            font-size: 11px;
+          }
+
+          #inquiry {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 11px;
+          }
+
+          #inquiry input,
+          #inquiry select,
+          #inquiry textarea {
+            font-size: 16px;
+            min-height: 48px;
+            padding: 12px 14px;
+          }
+
+          #inquiry select {
+            padding-right: 28px;
+          }
+
+          #inquiry textarea {
+            min-height: 115px;
           }
 
           .submit-btn {
             font-size: 13px;
             padding: 14px 16px;
+            min-height: 48px;
+            gap: 8px;
           }
 
           .form-status {
             font-size: 12px;
+            padding: 11px 12px;
+            gap: 8px;
+          }
+
+          .privacy-note {
+            font-size: 10px;
           }
         }
 
+        /* ==============================
+           SMALL MOBILE
+           360px and below
+        ============================== */
+
+        @media (max-width: 360px) {
+          .contact.split {
+            padding-top: 25px;
+            padding-bottom: 25px;
+            gap: 20px;
+          }
+
+          .contact-content h2 {
+            font-size: 25px;
+          }
+
+          .contact-description {
+            font-size: 12px;
+          }
+
+          .contact-links {
+            font-size: 12px;
+          }
+
+          #inquiry {
+            gap: 9px;
+          }
+
+          #inquiry input,
+          #inquiry select,
+          #inquiry textarea {
+            font-size: 16px;
+            padding: 11px 12px;
+          }
+
+          #inquiry select {
+            padding-right: 26px;
+          }
+
+          .submit-btn {
+            font-size: 12px;
+            padding: 12px 10px;
+          }
+
+          .form-status {
+            padding: 10px;
+            font-size: 11px;
+          }
+        }
+
+        /* ==============================
+           TOUCH SCREEN DEVICES
+        ============================== */
+
+        @media (hover: none) and (pointer: coarse) {
+          #inquiry input,
+          #inquiry select,
+          #inquiry textarea {
+            font-size: 16px;
+          }
+
+          .submit-btn:hover:not(:disabled) {
+            transform: none;
+          }
+
+          .contact-links a:hover span,
+          .submit-btn:hover .submit-arrow {
+            transform: none;
+          }
+        }
+
+        /* ==============================
+           REDUCED MOTION
+        ============================== */
+
         @media (prefers-reduced-motion: reduce) {
-          .contact * {
+          .contact *,
+          .contact *::before,
+          .contact *::after {
             animation: none !important;
             transition: none !important;
           }
