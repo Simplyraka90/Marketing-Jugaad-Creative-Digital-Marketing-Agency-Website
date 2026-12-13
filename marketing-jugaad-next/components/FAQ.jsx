@@ -1,0 +1,6 @@
+"use client";
+import {useState} from "react";
+export default function FAQ(){
+
+return (<section className={"faq"}><div className={"eyebrow"}>{"09 / "}<details><summary>{"What services do you offer?"}</summary><p>{"Content, social media, advertising, e-commerce marketing, growth consultation and branding."}</p></details><details><summary>{"Can I request a custom strategy?"}</summary><p>{"Yes. Share your business goals to discuss a tailored plan."}</p></details><details><summary>{"How much does advertising cost?"}</summary><p>{"Budgets depend on your objectives, channels and campaign scope."}</p></details><details><summary>{"How do I get started?"}</summary><p>{"Send a project inquiry using the contact section."}</p></details>{"s"}</div><h2>{"Good questions."}</h2><details><summary>{"What services do you offer?"}</summary><p>{"Content, social media, advertising, e-commerce marketing, growth consultation and branding."}</p></details><details><summary>{"Can I request a custom strategy?"}</summary><p>{"Yes. Share your business goals to discuss a tailored plan."}</p></details><details><summary>{"How much does advertising cost?"}</summary><p>{"Budgets depend on your objectives, channels and campaign scope."}</p></details><details><summary>{"How do I get started?"}</summary><p>{"Send a project inquiry using the contact section."}</p></details></section>);
+}
